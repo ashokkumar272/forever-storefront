@@ -43,7 +43,7 @@ const PlaceOrder = () => {
 
 const initPay = (order) => {
     const options = {
-      key: "rzp_test_hg5hs4UKTLm49u",
+      key: import.meta.env.VITE_RAZORPAY_KEY_ID,
       amount: order.amount,
       currency: order.currency,
       name: "Order Payment",
@@ -54,15 +54,17 @@ const initPay = (order) => {
         console.log(response);
         try {
           const {data} = await axios.post(
-            backendUrl + "/api/order/verifyRazorpay", response, {headers: {token}}
+            backendUrl + "/api/order/verifyRazorpay", 
+            { razorpay_order_id: response.razorpay_order_id },
+            { headers: { token } }
           )
           if(data.success) {
-            navigate('/orders');
             setCartItems({});
+            navigate('/orders');
           }
         } catch (error) {
           console.log(error);
-          toast.error(error);
+          toast.error(error.message);
         }
       }
     }
@@ -113,16 +115,15 @@ const initPay = (order) => {
           }
           break;
         case "razorpay":
-          console.log("Token before Razorpay request:", token);
-
-          const responseRazorpay = await axios.post(backendUrl+'/api/order/razorpay', orderData, { headers: {Authorization: `Bearer ${token}`} });
+          const responseRazorpay = await axios.post(
+            backendUrl + '/api/order/razorpay', 
+            orderData, 
+            { headers: { token } }
+          );
           if(responseRazorpay.data.success) {
-            console.log(responseRazorpay.data.order);
-          }
-          else{
-            console.log(responseRazorpay.data.message);
-            console.log(token);
-
+            initPay(responseRazorpay.data.order);
+          } else {
+            toast.error(responseRazorpay.data.message);
           }
           break;
         default:

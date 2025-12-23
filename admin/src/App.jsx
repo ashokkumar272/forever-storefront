@@ -11,7 +11,8 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 
-export const backendUrl = "https://full-stack-backend-79wy.onrender.com";
+// export const backendUrl = "https://full-stack-backend-79wy.onrender.com";
+export const backendUrl = "http://localhost:4000";
 export const currency = "$"
 
 const App = () => {

@@ -85,7 +85,7 @@ const placeOrderRazorpay = async (req, res) => {
       address,
       amount,
       paymentMethod: "Razorpay",
-      payment: true,
+      payment: false,
       date: Date.now(),
     }
 
@@ -93,20 +93,14 @@ const placeOrderRazorpay = async (req, res) => {
     await newOrder.save();
 
     const options = {
-      amount: amount *100,
+      amount: amount * 100,
       currency: currency.toUpperCase(),
       receipt: newOrder._id.toString(),
     }
 
-    await initializeRazorpay().orders.create(options, (error, order) => {
+    const order = await initializeRazorpay().orders.create(options);
+    res.json({ success: true, order });
 
-      if(error){
-        console.log(error);
-        return res.json({success: false, message: error});
-      }
-      res.json({success: true, order});
-
-    })
   } catch (error) {
     console.log(error);
     res.json({ success: false, message: error.message });
@@ -114,22 +108,25 @@ const placeOrderRazorpay = async (req, res) => {
 };
 
 
-// const verifyRazorpay = async (req, res) => {
-//   try {
-//     const { userId, razorpay_order_id} = req.body;
-//     const orderInfo = await razorpayInstance.orders.fetch(razorpay_order_id);
-//     if(orderInfo.status === "paid"){
-//       await orderModel.findByIdAndUpdate(orderInfo.receipt, {payment: true});
-//       await userModel.findByIdAndUpdate(userId, {cartData: {}});
-//       res.json({success: true, message: "Payment successful"});
-//     } else {
-//       console.log(error);
-//       res.json({success: false,message: error.message});
-//     }
-//   } catch (error) {
+// Verify Razorpay Payment
+const verifyRazorpay = async (req, res) => {
+  try {
+    const { userId, razorpay_order_id } = req.body;
     
-//   }
-// }
+    const orderInfo = await initializeRazorpay().orders.fetch(razorpay_order_id);
+    
+    if(orderInfo.status === "paid"){
+      await orderModel.findByIdAndUpdate(orderInfo.receipt, { payment: true });
+      await userModel.findByIdAndUpdate(userId, { cartData: {} });
+      res.json({ success: true, message: "Payment successful" });
+    } else {
+      res.json({ success: false, message: "Payment not completed" });
+    }
+  } catch (error) {
+    console.log(error);
+    res.json({ success: false, message: error.message });
+  }
+}
 
 
 
@@ -180,5 +177,5 @@ export {
   allOrders,
   userOrders,
   updateStatus,
-  // verifyRazorpay
+  verifyRazorpay
 };
