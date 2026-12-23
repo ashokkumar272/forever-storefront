@@ -1,46 +1,28 @@
-# Full Stack E‑Commerce Application
+# Forever Storefront
 
-Modern full‑stack e‑commerce app with a customer storefront, admin dashboard, and REST API built using React, Node.js, Express, and MongoDB.
+Full-stack commerce app with a React storefront, inventory and order administration, and Razorpay checkout.
 
-## 🌐 Live Demo
+[Open the storefront](https://forever-dl1q.onrender.com/)
 
-**[View Live Application](https://forever-dl1q.onrender.com/)**
+![Storefront home](screenshots/home.png)
 
-## 🖼️ Screenshots
+## From catalog to order
 
-Customer Home
+Filter the [collection](screenshots/collections.png), choose a size on the [product page](screenshots/product_details.png), then add the item to the cart. The Express API connects the React storefront and admin interface to MongoDB. Cloudinary handles product images. Use Razorpay test credentials for local checkout.
 
-![Customer Home](screenshots/home.png)
+## Run locally
 
-Product Details
+Install Node.js and npm, then run the following commands.
 
-![Product Details](screenshots/product_details.png)
-
-Collections Page
-
-![Collections](screenshots/collections.png)
-
-## 🚀 Highlights
-
-- Customer storefront with product listing, search/filter, cart, checkout, and orders
-- Admin dashboard for product, inventory, and order management
-- Secure auth with JWT, bcrypt, and role‑based admin access
-- Image upload with Cloudinary and payments via Razorpay + COD
-- Responsive UI built with React, Vite, and Tailwind CSS
-
-## 🛠️ Tech Stack
-
-## ⚙️ Getting Started
-
-Clone and install dependencies:
-
-```bash
-git clone <repository-url>
-cd "Full Stack/Ecommerce"
+~~~sh
+git clone https://github.com/ashokkumar272/forever-storefront.git
+cd forever-storefront
 npm install
-```
+npm install --prefix frontend
+npm install --prefix admin
+~~~
 
-Backend env (create backend/.env):
+Create `backend/.env` with local settings. Replace the sample values before starting the API.
 
 ```env
 MONGODB_URI=your_mongodb_connection_string
@@ -57,37 +39,12 @@ NODE_ENV=development
 FRONTEND_URL=http://localhost:5173
 ```
 
-Install frontend and admin dependencies:
+Start each process in its own terminal from the repository root.
 
-```bash
-cd frontend && npm install
-cd ../admin && npm install
-```
+| Component | Command |
+| --- | --- |
+| Express API | `npm start` |
+| Customer storefront | `npm run dev --prefix frontend` |
+| Admin dashboard | `npm run dev --prefix admin` |
 
-Run in development:
-
-```bash
-# backend (from backend/)
-npm start
-
-# frontend (from frontend/)
-
-
-# admin (from admin/)
----
-```
-
-## 📁 Project Structure
-
-```text
-Ecommerce/
-├── backend/      # Express API, MongoDB, auth, payments
-├── frontend/     # Customer‑facing React app
-└── admin/        # Admin React dashboard
-```
-
----
-
-Built as a portfolio project to showcase full‑stack e‑commerce architecture, security, and integration skills.
-
-**Note**: This is a full-stack e-commerce application designed for learning and development purposes. For production use, ensure proper security measures, testing, and compliance with local regulations.
+Open the URLs printed by Vite. The API defaults to port 4000.
